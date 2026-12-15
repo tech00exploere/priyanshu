@@ -37,7 +37,7 @@ export default function Skills() {
             <motion.div key={title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.45, delay: index * 0.045 }}>
               <SpotlightCard className="h-full rounded-[1.5rem] border border-white/[0.075] bg-[#0b1321]/75 p-5 transition duration-300 hover:-translate-y-1 hover:border-white/[0.13] sm:p-6">
                 <div className="flex items-start gap-3.5">
-                  <span className={\`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border \${accentStyles[accent]}\`}>
+                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${accentStyles[accent]}`}>
                     <Icon size={20} />
                   </span>
                   <div className="min-w-0 pt-0.5">
