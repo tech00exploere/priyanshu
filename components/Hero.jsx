@@ -18,7 +18,7 @@ const commandOutput = {
   help: ["Available commands:", "  about      A little about me", "  skills     Explore my toolkit", "  projects   See what I build", "  leetcode   Problem-solving profile", "  contact    Start a conversation"],
   about: ["Priyanshu Chandra", "Software engineering student focused on backend systems, full-stack products and applied AI."],
   skills: ["Core: C++, Go, Python, JavaScript, TypeScript", "Build: Node.js, Express, Next.js, Flutter", "Data: PostgreSQL, MongoDB, Redis, MySQL"],
-  projects: ["PERFORMX  Personal performance tracker", "SwiftRoute  Offline-resilient local delivery", "IssuePilot  AI assistant for open-source developers"],
+  projects: ["Kisaan-Setu  Agritech marketplace", "Connectly  Real-time messaging platform", "JobSearch.AI  AI-assisted job search"],
   leetcode: ["500+ DSA problems solved", "LeetCode rating: 1800+"],
   contact: ["Best way to connect: LinkedIn", "linkedin.com/in/priyanshu-chandra-6420b2230"],
 };
@@ -131,7 +131,7 @@ export default function Hero() {
               <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
                 <span className="text-emerald-400">➜</span>
                 <span>~/portfolio</span>
-                <span className="text-slate-700">git:(main)</span>
+                <span className="text-slate-700">git:(portfolio)</span>
               </div>
 
               <div>
