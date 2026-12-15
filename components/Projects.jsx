@@ -1,126 +1,88 @@
 "use client";
 
-import { ExternalLink, Github, FolderGit2, CheckCircle2, Globe, Cpu, Radio } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Bot, Boxes, ExternalLink, Github, MessageCircle, Sprout } from "lucide-react";
+import SpotlightCard from "@/components/SpotlightCard";
 
-export default function Projects({ projects }) {
-  // Mapping project titles to visual graphic badges/icons
-  const getProjectIcon = (title) => {
-    if (title.toLowerCase().includes("ai")) return <Cpu className="text-cyan-400" size={16} />;
-    if (title.toLowerCase().includes("connect")) return <Radio className="text-indigo-400" size={16} />;
-    return <Globe className="text-blue-400" size={16} />;
-  };
+const projectVisuals = {
+  "Kisaan-Setu": { icon: Sprout, label: "AGRITECH MARKETPLACE", accent: "from-emerald-400/20 via-teal-400/10 to-transparent", tiles: ["Farmers", "Buyers", "Market insights"], code: "marketplace.connect()" },
+  Connectly: { icon: MessageCircle, label: "REAL-TIME NETWORK", accent: "from-indigo-400/20 via-blue-400/10 to-transparent", tiles: ["Messages", "Presence", "Connections"], code: "socket.emit('message')" },
+  "JobSearch.AI": { icon: Bot, label: "AI-POWERED WORKFLOW", accent: "from-cyan-400/20 via-violet-400/10 to-transparent", tiles: ["Role matching", "Resume insights", "Recommendations"], code: "candidate.match(role)" },
+};
+const defaultVisual = { icon: Boxes, label: "ENGINEERING PROJECT", accent: "from-cyan-400/20 via-blue-400/10 to-transparent", tiles: ["Application", "API", "Data"], code: "system.initialize()" };
 
+export default function Projects({ projects: projectItems = [] }) {
   return (
-    <section id="projects" className="py-16 sm:py-20 bg-[#030712] text-slate-100 scroll-mt-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-950/60 border border-blue-800/40 text-cyan-400 text-xs font-mono uppercase tracking-wider">
-            <FolderGit2 size={14} />
-            Featured Work
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-cyan-400">
-            Featured Engineering Projects
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto px-2">
-            Production-ready web apps, real-time messaging platforms, and AI-driven marketplace architectures.
-          </p>
+    <section id="projects" className="section-shell scroll-mt-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="section-heading">
+          <div className="section-kicker"><span className="section-kicker-dot" /> SELECTED WORK</div>
+          <h2 className="section-title">A few things I&apos;ve <span className="gradient-text">put into the world.</span></h2>
+          <p className="section-description">Products and experiments where I&apos;ve worked across interfaces, APIs, data, and integrations.</p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {projects.map((project) => {
-            const techList = project.technologies
-              ? project.technologies.split(",").map((t) => t.trim())
-              : [];
+        <div className="grid gap-5 lg:grid-cols-3">
+          {projectItems.map((project, index) => {
+            const visual = projectVisuals[project.title] || defaultVisual;
+            const Icon = visual.icon;
+            const techList = project.technologies ? project.technologies.split(",").map((item) => item.trim()) : [];
+            const descriptions = Array.isArray(project.description) ? project.description.slice(0, 2) : [project.description];
 
             return (
-              <div
-                key={project.id}
-                className="bg-slate-900/70 rounded-2xl shadow-xl hover:shadow-cyan-950/30 transition-all duration-300 border border-blue-950/80 hover:border-cyan-500/40 flex flex-col h-full backdrop-blur-xl group overflow-hidden"
-              >
-                {/* Visual Browser Header Mockup */}
-                <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-slate-950 border-b border-slate-800/80 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-500/80 inline-block" />
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 px-2 sm:px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 truncate max-w-[140px] sm:max-w-[180px]">
-                    {project.live ? project.live.replace("https://", "").replace(/\/$/, "") : project.title.toLowerCase()}
-                  </div>
-                  <div className="p-1 text-slate-500 flex-shrink-0">
-                    {getProjectIcon(project.title)}
-                  </div>
-                </div>
-
-                {/* Project Body */}
-                <div className="p-5 sm:p-7 space-y-4 sm:space-y-5 flex flex-col flex-grow">
-                  {/* Title */}
-                  <div className="space-y-1">
-                    <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors flex items-center gap-2">
-                      {project.title}
-                    </h3>
-                  </div>
-
-                  {/* Tech Badges */}
-                  {techList.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {techList.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-medium bg-blue-950/70 border border-blue-800/50 text-cyan-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+              <motion.article key={project.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.5, delay: index * 0.07 }} className="h-full">
+                <SpotlightCard className="project-card group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#0b1321]/85 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/25 hover:shadow-[0_24px_65px_rgba(0,0,0,0.25)]">
+                  <div className={`project-visual relative min-h-[210px] overflow-hidden border-b border-white/[0.07] bg-gradient-to-br ${visual.accent}`}>
+                    <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.035)_1px,transparent_1px)] bg-[size:26px_26px]" />
+                    <div className="relative z-10 flex items-center justify-between px-5 pt-5">
+                      <span className="rounded-full border border-white/[0.12] bg-slate-950/55 px-3 py-1.5 font-mono text-[9px] tracking-[0.15em] text-slate-300 backdrop-blur">{visual.label}</span>
+                      <span className="rounded-xl border border-white/[0.12] bg-slate-950/55 p-2.5 text-cyan-200 backdrop-blur"><Icon size={18} /></span>
                     </div>
-                  )}
-
-                  {/* Bullet Highlights */}
-                  <ul className="text-slate-300 text-xs sm:text-sm space-y-2 sm:space-y-2.5 flex-grow leading-relaxed">
-                    {Array.isArray(project.description) ? (
-                      project.description.map((desc, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <CheckCircle2 size={14} className="text-cyan-400 mt-0.5 flex-shrink-0" />
-                          <span>{desc}</span>
-                        </li>
-                      ))
-                    ) : (
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 size={14} className="text-cyan-400 mt-0.5 flex-shrink-0" />
-                        <span>{project.description}</span>
-                      </li>
-                    )}
-                  </ul>
-
-                  {/* Footer Action Buttons - Stack Full Width on Mobile */}
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-4 mt-auto border-t border-slate-800/80">
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 shadow-md shadow-cyan-500/20 transition-all flex items-center justify-center gap-1.5"
-                      >
-                        <span>Live Demo</span>
-                        <ExternalLink size={13} />
-                      </a>
-                    )}
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all flex items-center justify-center gap-1.5"
-                      >
-                        <Github size={13} />
-                        <span>Source Code</span>
-                      </a>
-                    )}
+                    <div className="project-visual-window absolute inset-x-5 bottom-5 rounded-xl border border-white/[0.12] bg-[#07101c]/90 p-4 shadow-2xl backdrop-blur transition duration-500 group-hover:scale-[1.02]">
+                      <div className="mb-4 flex items-center gap-1.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-rose-400/80" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-300/80" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-300/80" />
+                        <span className="ml-2 font-mono text-[9px] text-slate-600">overview</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2">
+                        {visual.tiles.map((tile, tileIndex) => (
+                          <div key={tile} className="rounded-lg border border-white/[0.07] bg-white/[0.025] px-2 py-3 text-center">
+                            <span className={tileIndex === 0 ? "mx-auto mb-2 block h-1.5 w-8 rounded-full bg-cyan-300/70" : tileIndex === 1 ? "mx-auto mb-2 block h-1.5 w-6 rounded-full bg-blue-300/70" : "mx-auto mb-2 block h-1.5 w-7 rounded-full bg-violet-300/70"} />
+                            <span className="block text-[9px] leading-4 text-slate-400">{tile}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="mt-3 truncate font-mono text-[9px] text-cyan-200/70">{visual.code}</p>
+                    </div>
                   </div>
-                </div>
-              </div>
+
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300/70">0{index + 1} / FEATURED</p>
+                        <h3 className="mt-2 text-xl font-semibold tracking-tight text-white">{project.title}</h3>
+                      </div>
+                      <span className="mt-1 rounded-lg border border-emerald-300/15 bg-emerald-300/[0.06] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-200/80">Built</span>
+                    </div>
+
+                    <ul className="mt-4 flex-1 space-y-3 text-sm leading-6 text-slate-400">
+                      {descriptions.map((description, descriptionIndex) => (
+                        <li key={descriptionIndex} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300/70" /><span>{description}</span></li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5 flex flex-wrap gap-1.5">
+                      {techList.slice(0, 5).map((technology) => <span key={technology} className="rounded-md border border-white/[0.07] bg-white/[0.025] px-2 py-1 text-[10px] font-medium text-slate-400">{technology}</span>)}
+                      {techList.length > 5 && <span className="rounded-md border border-white/[0.07] bg-white/[0.025] px-2 py-1 text-[10px] text-slate-500">+{techList.length - 5}</span>}
+                    </div>
+
+                    <div className="mt-6 flex items-center gap-2 border-t border-white/[0.07] pt-4">
+                      {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" className="button-project-primary">Live preview <ExternalLink size={13} /></a>}
+                      {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} source code on GitHub`} className="button-project-secondary"><Github size={15} /> Code <ArrowUpRight size={13} /></a>}
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </motion.article>
             );
           })}
         </div>
