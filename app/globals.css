@@ -301,7 +301,7 @@ input:focus-visible {
 .hero-section { isolation: isolate; }
 .particle-field { z-index: 0; opacity: 0.72; }
 .hero-section > .relative { z-index: 2; }
-.hero-3d-visual { perspective: 1000px; transform-style: preserve-3d; opacity: 0.88; }
+.hero-3d-visual { top: -1.5rem; right: -6rem; perspective: 1000px; transform-style: preserve-3d; opacity: 0.88; }
 .hero-orbit {
   position: absolute; inset: 50%; border: 1px solid rgba(103, 232, 249, 0.16);
   border-radius: 50%; transform: translate(-50%, -50%) rotateX(68deg) rotateZ(-24deg);
