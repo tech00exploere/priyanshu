@@ -1,106 +1,97 @@
 "use client";
-import { useState } from "react";   
-import { Menu, X, Code2, FileText, ChevronRight } from "lucide-react";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Code2, FileText, Menu, X } from "lucide-react";
+
+const navLinks = [
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Contact", href: "/#contact" },
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
-  const navLinks = [
-    { name: "Home", href: "/#home" },
-    { name: "About", href: "/#about" },
-    { name: "Skills", href: "/#skills" },
-    { name: "Projects", href: "/#projects" },
-  ];
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 w-full bg-[#030712]/90 backdrop-blur-xl border-b border-blue-950/60 z-50 px-4 sm:px-6 py-3.5 sm:py-4 shadow-2xl">
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link href="/#home" className="flex items-center gap-2 group">
-          <div className="p-1.5 sm:p-2 rounded-lg bg-blue-950/80 border border-blue-800/40 text-cyan-400 group-hover:border-cyan-400/60 transition-colors">
-            <Code2 size={18} className="sm:w-5 sm:h-5" />
-          </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-cyan-400 transition-colors">
-            Priyanshu<span className="text-cyan-400">.dev</span>
-          </h1>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <nav aria-label="Main navigation" className="nav-shell mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-white/[0.08] bg-[#080e19]/85 px-3 py-2.5 shadow-[0_12px_45px_rgba(0,0,0,0.25)] backdrop-blur-2xl sm:px-5">
+        <Link href="/#home" onClick={() => setOpen(false)} className="group flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/[0.07] text-cyan-300 transition group-hover:border-cyan-300/40 group-hover:bg-cyan-300/10">
+            <Code2 size={18} />
+          </span>
+          <span className="text-base font-semibold tracking-tight text-white sm:text-lg">
+            Priyanshu<span className="text-cyan-300">.dev</span>
+          </span>
         </Link>
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-          {navLinks.map((link, idx) => (
-            <li key={idx}>
-              <Link
-                href={link.href}
-                className="hover:text-cyan-400 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-cyan-400 hover:after:w-full after:transition-all after:duration-300"
-              >
-                {link.name}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <a
-              href="/image/priyanshuOnWork2.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 text-xs font-semibold text-cyan-300 bg-cyan-950/60 border border-cyan-500/30 rounded-lg hover:bg-cyan-500/20 hover:border-cyan-400 transition-all duration-300 shadow-sm flex items-center gap-1.5"
+        <div className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="rounded-xl px-3.5 py-2 text-[13px] font-medium text-slate-400 transition hover:bg-white/[0.045] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60"
             >
-              <FileText size={14} />
-              <span>PDF Resume</span>
-            </a>
-          </li>
-        </ul>
+              {link.label}
+            </Link>
+          ))}
+          <a href="/image/priyanshuOnWork2.pdf" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-2 rounded-xl border border-cyan-300/20 bg-cyan-300/[0.08] px-3.5 py-2 text-[13px] font-semibold text-cyan-200 transition hover:border-cyan-300/40 hover:bg-cyan-300/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60">
+            <FileText size={15} /> Resume <ArrowUpRight size={13} className="opacity-60" />
+          </a>
+        </div>
 
-        {/* Mobile Menu Toggle Button */}
         <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden text-slate-300 hover:text-cyan-400 p-2 rounded-lg bg-slate-900 border border-slate-800 transition-colors"
-          aria-label="Toggle Navigation Menu"
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-200 transition hover:border-cyan-300/30 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 md:hidden"
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={19} /> : <Menu size={19} />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Animated Dropdown */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden absolute top-full left-0 w-full bg-[#0b132b]/95 backdrop-blur-2xl border-b border-blue-900/40 shadow-2xl py-5 px-5"
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -8, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.985 }}
+            transition={{ duration: 0.18 }}
+            className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0a1220]/95 p-2 shadow-2xl backdrop-blur-2xl md:hidden"
           >
-            <ul className="space-y-1 text-slate-200 font-medium text-base">
-              {navLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-900/80 hover:text-cyan-400 transition-all"
-                  >
-                    <span>{link.name}</span>
-                    <ChevronRight size={16} className="text-slate-500" />
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-3 border-t border-slate-800/80">
-                <a
-                  href="/image/priyanshuOnWork2.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+            <div className="grid gap-1">
+              {navLinks.map((link, index) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm shadow-md"
+                  className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60"
                 >
-                  <FileText size={16} />
-                  <span>View PDF Resume</span>
-                </a>
-              </li>
-            </ul>
+                  <span>{link.label}</span>
+                  <span className="font-mono text-[10px] text-slate-600">0{index + 1}</span>
+                </Link>
+              ))}
+              <a href="/image/priyanshuOnWork2.pdf" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100">
+                <FileText size={16} /> View resume <ArrowUpRight size={15} />
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 }
