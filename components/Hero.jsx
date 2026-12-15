@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import ParticleField from "@/components/ParticleField";
+import Hero3DVisual from "@/components/Hero3DVisual";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -38,6 +40,8 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero-section relative isolate overflow-hidden scroll-mt-24">
+      <ParticleField />
+      <Hero3DVisual />
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="hero-glow hero-glow-cyan pointer-events-none absolute" aria-hidden="true" />
       <div className="hero-glow hero-glow-blue pointer-events-none absolute" aria-hidden="true" />
