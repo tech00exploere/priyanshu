@@ -31,7 +31,7 @@ export default function Projects({ projects: projectItems = [] }) {
             return (
               <motion.article key={project.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.5, delay: index * 0.07 }} className="h-full">
                 <SpotlightCard className="project-card group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#0b1321]/85 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/25 hover:shadow-[0_24px_65px_rgba(0,0,0,0.25)]">
-                  <div className={\`project-visual relative min-h-[210px] overflow-hidden border-b border-white/[0.07] bg-gradient-to-br \${visual.accent}\`}>
+                  <div className={`project-visual relative min-h-[210px] overflow-hidden border-b border-white/[0.07] bg-gradient-to-br ${visual.accent}`}>
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.035)_1px,transparent_1px)] bg-[size:26px_26px]" />
                     <div className="relative z-10 flex items-center justify-between px-5 pt-5">
                       <span className="rounded-full border border-white/[0.12] bg-slate-950/55 px-3 py-1.5 font-mono text-[9px] tracking-[0.15em] text-slate-300 backdrop-blur">{visual.label}</span>
@@ -78,7 +78,7 @@ export default function Projects({ projects: projectItems = [] }) {
 
                     <div className="mt-6 flex items-center gap-2 border-t border-white/[0.07] pt-4">
                       {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" className="button-project-primary">Live preview <ExternalLink size={13} /></a>}
-                      {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={\`View \${project.title} source code on GitHub\`} className="button-project-secondary"><Github size={15} /> Code <ArrowUpRight size={13} /></a>}
+                      {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} source code on GitHub`} className="button-project-secondary"><Github size={15} /> Code <ArrowUpRight size={13} /></a>}
                     </div>
                   </div>
                 </SpotlightCard>
