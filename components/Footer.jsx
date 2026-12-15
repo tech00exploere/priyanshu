@@ -1,61 +1,40 @@
-"use client";
-// revised
-import {
-  FaGithub,
-  FaLinkedin,
-  FaXTwitter,
-} from "react-icons/fa6";
+import { ArrowUpRight, Code2, Github, Linkedin } from "lucide-react";
+
+const socialLinks = [
+  { label: "GitHub", href: "https://github.com/tech00exploere", icon: Github },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/priyanshu-chandra-6420b2230/", icon: Linkedin },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-[#030712] text-slate-400 border-t border-blue-950/80 mt-16 sm:mt-20 relative">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between py-8 sm:py-12 px-4 sm:px-6 gap-6">
-
-        <div className="text-center md:text-left space-y-1"> 
-          <h2 className="text-xl font-extrabold tracking-tight text-white">
-            Priyanshu<span className="text-cyan-400">.dev</span>
-          </h2>
-          <p className="text-xs text-slate-400">
-            Software Development Engineer • Data Science & Machine Learning
+    <footer className="border-t border-white/[0.07] bg-[#050a13]">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-9 sm:px-8 md:flex-row md:items-center md:justify-between">
+        <div>
+          <a href="/#home" className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white transition hover:text-cyan-200">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-300/15 bg-cyan-300/[0.06] text-cyan-300">
+              <Code2 size={16} />
+            </span>
+            Priyanshu<span className="-ml-2 text-cyan-300">.dev</span>
+          </a>
+          <p className="mt-2 text-xs leading-6 text-slate-500">
+            Building useful software, learning in public, and getting better one commit at a time.
           </p>
         </div>
 
-        {/* Right: Social Icons */}
-        <div className="flex gap-4 sm:gap-5 text-xl justify-center md:justify-end">
-          <a
-            href="https://github.com/tech00exploere"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transform hover:-translate-y-1 transition-all duration-300"
-          >
-            <FaGithub />
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/priyanshu-chandra-6420b2230/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transform hover:-translate-y-1 transition-all duration-300"
-          >
-            <FaLinkedin />
-          </a>
-
-          <a
-            href="https://x.com/Priyanshu214965"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="X (Twitter)"
-            className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transform hover:-translate-y-1 transition-all duration-300"
-          >
-            <FaXTwitter />
+        <div className="flex flex-wrap items-center gap-3">
+          {socialLinks.map(({ label, href, icon: Icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-2.5 text-xs font-medium text-slate-400 transition hover:border-cyan-300/25 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60">
+              <Icon size={15} /> {label} <ArrowUpRight size={12} />
+            </a>
+          ))}
+          <a href="#home" className="rounded-xl border border-white/[0.08] px-3.5 py-2.5 text-xs font-medium text-slate-500 transition hover:border-white/20 hover:text-white">
+            Back to top ↑
           </a>
         </div>
       </div>
-      
-      <div className="text-center text-xs text-slate-500 py-5 sm:py-6 px-4 border-t border-slate-900">
-        &copy; {new Date().getFullYear()} Priyanshu.dev · Designed & Built with Next.js & Tailwind CSS
+
+      <div className="border-t border-white/[0.05] px-5 py-4 text-center text-[11px] text-slate-600">
+        © {new Date().getFullYear()} Priyanshu Chandra. Designed and built with Next.js.
       </div>
     </footer>
   );
