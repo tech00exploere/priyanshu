@@ -1,219 +1,171 @@
 "use client";
+import { motion } from "framer-motion";#// revised
+import Link from "next/link";
+import { ArrowRight, FileText, Github, Terminal, Code2, Zap, CheckCircle2 } from "lucide-react";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Braces,
-  Check,
-  Command,
-  FileText,
-  Github,
-  Linkedin,
-  Terminal,
-} from "lucide-react";
-
-const commandOutput = {
-  help: ["Available commands:", "  about      A little about me", "  skills     Explore my toolkit", "  projects   See what I build", "  leetcode   Problem-solving profile", "  contact    Start a conversation"],
-  about: ["Priyanshu Chandra", "Software engineering student focused on backend systems, full-stack products and applied AI."],
-  skills: ["Core: C++, Go, Python, JavaScript, TypeScript", "Build: Node.js, Express, Next.js, Flutter", "Data: PostgreSQL, MongoDB, Redis, MySQL"],
-  projects: ["Kisaan-Setu  Agritech marketplace", "Connectly  Real-time messaging platform", "JobSearch.AI  AI-assisted job search"],
-  leetcode: ["500+ DSA problems solved", "LeetCode rating: 1800+"],
-  contact: ["Best way to connect: LinkedIn", "linkedin.com/in/priyanshu-chandra-6420b2230"],
-};
-
-export default function Hero() {
-  const [command, setCommand] = useState("");
-  const [terminalResult, setTerminalResult] = useState(null);
-
-  const runCommand = (event) => {
-    event.preventDefault();
-    const normalized = command.trim().toLowerCase();
-    if (!normalized) return;
-    const result = commandOutput[normalized] || ["Command not found.", "Type help to see available commands."];
-    setTerminalResult({ command: normalized, lines: result });
-    setCommand("");
-  };
-
+export default function Hero() { 
   return (
-    <section id="home" className="hero-section relative isolate overflow-hidden scroll-mt-24">
-      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="hero-glow hero-glow-cyan pointer-events-none absolute" aria-hidden="true" />
-      <div className="hero-glow hero-glow-blue pointer-events-none absolute" aria-hidden="true" />
+    <section className="relative w-full flex flex-col items-center justify-center pt-20 sm:pt-24 pb-12 sm:pb-16 px-4 sm:px-6 overflow-hidden bg-[#030712]">
+      {/* Background Glow Blobs */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[200px] sm:h-[350px] bg-blue-600/15 blur-[100px] sm:blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/3 left-1/3 w-[200px] sm:w-[400px] h-[150px] sm:h-[250px] bg-cyan-500/10 blur-[80px] sm:blur-[100px] rounded-full pointer-events-none" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-28 sm:px-8 sm:pb-24 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pt-36">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10"
-        >
-          <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-3.5 py-2 text-xs font-medium text-emerald-300 shadow-[0_0_36px_rgba(16,185,129,0.06)]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            Open to software engineering opportunities
-          </div>
+      {/* Content Stack */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="text-center max-w-4xl z-10 flex flex-col items-center w-full"
+      >
+        {/* Availability Badge */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-blue-950/60 border border-cyan-500/30 text-cyan-300 text-[11px] sm:text-xs md:text-sm font-medium mb-6 sm:mb-8 backdrop-blur-md shadow-lg shadow-cyan-950/30">
+          <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 flex-shrink-0">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-cyan-400"></span>
+          </span>
+          <span>Available for SDE Roles & Projects</span>
+        </div>
 
-          <p className="mb-4 font-mono text-sm tracking-wide text-cyan-300">
-            Hello, I&apos;m Priyanshu Chandra <span className="text-slate-600">/</span> Developer
-          </p>
+        {/* Headline */}
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-tight">
+          Hi, I&apos;m{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300">
+            Priyanshu
+          </span>
+        </h1>
 
-          <h1 className="max-w-3xl text-[clamp(2.8rem,6vw,5.35rem)] font-semibold leading-[1.04] tracking-[-0.055em] text-white">
-            I build software
-            <span className="hero-heading-accent block">that solves real problems.</span>
-          </h1>
+        {/* Subtitle */}
+        <p className="mt-3 sm:mt-4 text-lg sm:text-xl md:text-2xl font-semibold text-slate-300 flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
+          <span className="text-cyan-400 font-mono flex items-center gap-1.5">
+            <Terminal size={18} className="inline text-cyan-400 flex-shrink-0" />
+            Software Development Engineer
+          </span>
+          <span className="hidden sm:inline text-slate-600">•</span>
+          <span className="text-slate-400 text-sm sm:text-lg">Data Science & Full-Stack</span>
+        </p>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-slate-400 sm:text-lg">
-            I&apos;m a computer science student focused on backend engineering, full-stack
-            products, and practical AI. I enjoy turning complex problems into software
-            that people can actually use.
-          </p>
+        <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-slate-400 max-w-2xl leading-relaxed px-2">
+          Crafting scalable web architectures, intelligent AI/ML solutions, and contributing to high-impact open-source systems.
+        </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#projects" className="button-primary group">
-              Explore my work
-              <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-            <a
-              href="/image/priyanshuOnWork2.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button-secondary"
-            >
-              <FileText size={16} />
-              View resume
-            </a>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-500">
-            <a href="https://github.com/tech00exploere" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition hover:text-white">
-              <Github size={16} /> GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/priyanshu-chandra-6420b2230/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition hover:text-white">
-              <Linkedin size={16} /> LinkedIn
-            </a>
-            <span className="hidden h-4 w-px bg-slate-800 sm:block" />
-            <span className="inline-flex items-center gap-2 font-mono text-xs text-slate-500">
-              <Braces size={15} className="text-cyan-400" />
-              Backend · Full-stack · AI
-            </span>
-          </div>
-
-          <a href="#about" className="mt-12 hidden w-fit items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-slate-600 transition hover:text-cyan-300 lg:inline-flex">
-            Scroll to explore <ArrowDown size={14} />
+        {/* CTA Buttons - Full Width Stack on Mobile */}
+        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto px-2 sm:px-0">
+          <a
+            href="/image/priyanshuOnWork2.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 text-sm"
+          >
+            <FileText size={18} />
+            <span>View PDF Resume</span>
           </a>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 28, scale: 0.985 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.16, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 mx-auto w-full max-w-[590px] lg:mx-0"
-        >
-          <div className="terminal-halo pointer-events-none absolute -inset-5 rounded-[2rem] opacity-70 blur-2xl" />
-          <div className="terminal-window spotlight-card relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#090f1c]/95 shadow-[0_32px_100px_rgba(0,0,0,0.48)] backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.025] px-4 py-3.5 sm:px-5">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff625a]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ffc14d]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#36c96b]" />
-                <span className="ml-3 font-mono text-[11px] text-slate-500">priyanshu@dev — zsh</span>
-              </div>
-              <div className="flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-1 font-mono text-[10px] text-slate-500">
-                <Command size={11} /> interactive
-              </div>
+          <Link href="/#projects" className="w-full sm:w-auto">
+            <button className="w-full sm:w-auto px-6 py-3.5 bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 text-slate-200 font-semibold rounded-xl hover:text-cyan-300 hover:bg-slate-800/80 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 text-sm">
+              <span>Explore Projects</span>
+              <ArrowRight size={18} />
+            </button>
+          </Link>
+
+          <a
+            href="https://github.com/tech00exploere"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto p-3.5 bg-slate-900/90 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white rounded-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+            aria-label="GitHub Profile"
+          >
+            <Github size={20} />
+            <span className="sm:hidden text-sm font-semibold">GitHub Profile</span>
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Code Terminal Graphic Visual */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 0.7 }}
+        className="mt-10 sm:mt-14 w-full max-w-4xl z-10 relative group px-1 sm:px-2"
+      >
+        <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/30 via-blue-600/30 to-indigo-500/30 rounded-2xl blur-xl opacity-60 group-hover:opacity-80 transition duration-700 pointer-events-none" />
+        
+        <div className="relative rounded-2xl overflow-hidden border border-blue-900/60 bg-slate-950/90 shadow-2xl backdrop-blur-2xl text-left font-mono text-[11px] sm:text-xs md:text-sm text-slate-300">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-900/90 border-b border-slate-800">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500/80 inline-block" />
+              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-500/80 inline-block" />
+              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500/80 inline-block" />
+              <span className="ml-1 sm:ml-2 text-slate-400 text-[11px] sm:text-xs font-semibold flex items-center gap-1">
+                <Code2 size={14} className="text-cyan-400 flex-shrink-0" />
+                <span className="truncate max-w-[140px] sm:max-w-none">developer@priyanshu: ~</span>
+              </span>
             </div>
-
-            <div className="space-y-5 p-5 sm:p-7">
-              <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
-                <span className="text-emerald-400">➜</span>
-                <span>~/portfolio</span>
-                <span className="text-slate-700">git:(portfolio)</span>
-              </div>
-
-              <div>
-                <div className="mb-3 flex items-center gap-2 font-mono text-sm text-slate-200">
-                  <span className="text-cyan-300">$</span>
-                  <span>whoami</span>
-                </div>
-                <div className="rounded-xl border border-white/[0.07] bg-slate-950/70 p-4 sm:p-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-lg font-semibold tracking-tight text-white">Priyanshu Chandra</p>
-                      <p className="mt-1 text-sm text-slate-400">Software Engineer · CSE (Data Science)</p>
-                    </div>
-                    <span className="rounded-lg border border-cyan-300/15 bg-cyan-300/[0.07] p-2 text-cyan-300">
-                      <Terminal size={18} />
-                    </span>
-                  </div>
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <div className="rounded-lg border border-white/[0.06] bg-white/[0.025] p-3">
-                      <p className="text-xl font-semibold tracking-tight text-white">500+</p>
-                      <p className="mt-1 text-[11px] text-slate-500">DSA problems</p>
-                    </div>
-                    <div className="rounded-lg border border-white/[0.06] bg-white/[0.025] p-3">
-                      <p className="text-xl font-semibold tracking-tight text-white">1800+</p>
-                      <p className="mt-1 text-[11px] text-slate-500">LeetCode rating</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <div className="mb-3 flex items-center gap-2 font-mono text-sm text-slate-200">
-                  <span className="text-cyan-300">$</span>
-                  <span>./explore --interactive</span>
-                </div>
-                <div className="min-h-[145px] rounded-xl border border-white/[0.07] bg-slate-950/70 p-4 font-mono text-xs leading-6">
-                  <p className="text-slate-500">Try a command to explore my portfolio:</p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {["help", "skills", "projects", "leetcode", "contact"].map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setTerminalResult({ command: item, lines: commandOutput[item] })}
-                        className="rounded-md border border-cyan-300/15 bg-cyan-300/[0.05] px-2.5 py-1 text-[11px] text-cyan-200 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60"
-                      >
-                        {item}
-                      </button>
-                    ))}
-                  </div>
-                  {terminalResult && (
-                    <div className="mt-4 border-t border-white/[0.07] pt-3" aria-live="polite">
-                      <p className="text-slate-400"><span className="text-emerald-400">$</span> {terminalResult.command}</p>
-                      {terminalResult.lines.map((line, index) => (
-                        <p key={index} className="text-slate-300">{line}</p>
-                      ))}
-                    </div>
-                  )}
-                  <form onSubmit={runCommand} className="mt-4 flex items-center gap-2 border-t border-white/[0.07] pt-3">
-                    <label htmlFor="terminal-command" className="shrink-0 text-emerald-400">$</label>
-                    <input
-                      id="terminal-command"
-                      value={command}
-                      onChange={(event) => setCommand(event.target.value)}
-                      placeholder="type help and press enter"
-                      autoComplete="off"
-                      spellCheck="false"
-                      className="min-w-0 flex-1 bg-transparent text-slate-200 outline-none placeholder:text-slate-700"
-                    />
-                    <button type="submit" aria-label="Run terminal command" className="rounded-md p-1.5 text-slate-500 transition hover:bg-white/[0.06] hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60">
-                      <Check size={14} />
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center justify-between border-t border-white/[0.07] px-5 py-3 font-mono text-[10px] text-slate-600">
-              <span>BUILDING WITH CURIOSITY</span>
-              <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> all systems nominal</span>
+            <div className="text-[10px] sm:text-[11px] text-cyan-400/90 bg-blue-950/70 px-2 sm:px-2.5 py-0.5 rounded border border-blue-800/40 flex items-center gap-1 flex-shrink-0">
+              <Zap size={11} className="text-cyan-400" />
+              <span className="hidden sm:inline">Node.js • TypeScript • Next.js</span>
+              <span className="sm:hidden">SDE Stack</span>
             </div>
           </div>
-        </motion.div>
-      </div>
+
+          {/* Terminal Content Body */}
+          <div className="p-4 sm:p-6 space-y-3 sm:space-y-4 bg-[#030712]/95 overflow-x-auto">
+            <div className="flex items-center gap-2 text-cyan-400 font-semibold">
+              <span className="text-slate-500">$</span>
+              <span>priyanshu --status --verbose</span>
+            </div>
+
+            <div className="text-slate-300 pl-2 sm:pl-4 space-y-1.5 text-[11px] sm:text-xs md:text-sm">
+              <p className="flex items-start gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                <span>Role: <strong className="text-white">Software Development Engineer</strong></span>
+              </p>
+              <p className="flex items-start gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                <span>Focus: <span className="text-cyan-300 font-mono">Microservices, AI/LLMs, Next.js</span></span>
+              </p>
+              <p className="flex items-start gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                <span>Metrics: <span className="text-amber-400 font-bold">400+ DSA</span> | <span className="text-cyan-300">LeetCode 1600+</span></span>
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 text-cyan-400 font-semibold pt-1 sm:pt-2">
+              <span className="text-slate-500">$</span>
+              <span>priyanshu --featured-projects</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pl-2 sm:pl-4 pt-1">
+              <div className="p-3 rounded-xl bg-slate-900/90 border border-blue-900/50 hover:border-cyan-500/50 transition-colors">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs text-cyan-400 font-bold">JobSearch.AI</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">AI / LLM</span>
+                </div>
+                <span className="text-[10px] sm:text-[11px] text-slate-400 block">AI role matching & resume insights</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-900/90 border border-blue-900/50 hover:border-cyan-500/50 transition-colors">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs text-cyan-400 font-bold">Kisaan-Setu</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">Agritech</span>
+                </div>
+                <span className="text-[10px] sm:text-[11px] text-slate-400 block">AI Agritech marketplace</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-900/90 border border-blue-900/50 hover:border-cyan-500/50 transition-colors">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs text-cyan-400 font-bold">Connectly</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">Real-Time</span>
+                </div>
+                <span className="text-[10px] sm:text-[11px] text-slate-400 block">Socket.IO real-time network</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 text-slate-400 pt-1 sm:pt-2 text-[11px] sm:text-xs">
+              <span className="text-cyan-400">❯</span>
+              <span className="animate-pulse text-cyan-400 font-bold">Ready to build production-grade software_</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

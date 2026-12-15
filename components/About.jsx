@@ -2,95 +2,85 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Code2, GitPullRequest, GraduationCap, Layers3 } from "lucide-react";
-import SpotlightCard from "@/components/SpotlightCard";
-
-const proofPoints = [
-  { value: "500+", label: "DSA problems solved", icon: Code2 },
-  { value: "1800+", label: "LeetCode rating", icon: Layers3 },
-  { value: "15+", label: "Merged open-source PRs", icon: GitPullRequest },
-];
-
-const focusAreas = [
-  "Backend development",
-  "Full-stack applications",
-  "Applied AI & RAG",
-  "Open-source collaboration",
-];
+import { User, Cpu, Code2, Sparkles, Server } from "lucide-react";
 
 export default function About() {
+  const highlights = [
+    { icon: <Code2 size={18} className="text-cyan-400 flex-shrink-0" />, label: "Full-Stack Development" },
+    { icon: <Cpu size={18} className="text-blue-400 flex-shrink-0" />, label: "Machine Learning & AI" },
+    { icon: <Server size={18} className="text-indigo-400 flex-shrink-0" />, label: "Scalable Microservices" },
+    { icon: <Sparkles size={18} className="text-sky-400 flex-shrink-0" />, label: "Open-Source Contributor" },
+  ];
+
   return (
-    <section id="about" className="section-shell scroll-mt-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="section-heading">
-          <div className="section-kicker"><span className="section-kicker-dot" /> ABOUT ME</div>
-          <h2 className="section-title">Curious by nature. <span className="gradient-text">Engineer by practice.</span></h2>
-          <p className="section-description">A little context about how I think, what I build, and the problems I enjoy solving.</p>
-        </div>
+    <section
+      id="about"
+      className="relative w-full py-16 sm:py-24 px-4 sm:px-6 bg-[#030712] text-slate-200 scroll-mt-16"
+    >
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
+        {/* Image Frame */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="flex justify-center relative group"
+        >
+          <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/30 to-blue-600/30 rounded-3xl blur-lg opacity-70 group-hover:opacity-100 transition duration-500" />
+          <div className="relative p-1.5 sm:p-2 bg-slate-900/90 border border-cyan-500/30 rounded-3xl shadow-2xl backdrop-blur-xl w-full max-w-[280px] sm:max-w-[360px] md:max-w-[420px]">
+            <Image
+              src="/image/about-img.png"
+              width={420}
+              height={420}
+              alt="Priyanshu - Software Development Engineer"
+              className="rounded-2xl object-cover shadow-xl brightness-95 w-full h-auto"
+            />
+          </div>
+        </motion.div>
 
-        <div className="grid gap-5 lg:grid-cols-[0.82fr_1.18fr]">
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-            className="relative"
-          >
-            <div className="about-photo-frame relative mx-auto h-full min-h-[350px] max-w-[450px] overflow-hidden rounded-[1.75rem] border border-white/[0.09] bg-slate-900 lg:max-w-none">
-              <Image src="/image/about-img.png" alt="Portrait of Priyanshu" fill sizes="(max-width: 1024px) 90vw, 40vw" className="object-cover object-center transition duration-700 hover:scale-[1.025]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050b15] via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">Based in India</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white">Priyanshu Chandra</h3>
-                <p className="mt-1 text-sm text-slate-300">CSE · Data Science · AKGEC</p>
-              </div>
-              <div className="absolute right-4 top-4 rounded-xl border border-white/15 bg-slate-950/60 p-2.5 text-cyan-200 backdrop-blur-md">
-                <GraduationCap size={20} />
-              </div>
-            </div>
-          </motion.div>
+        {/* Text Details */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="space-y-4 sm:space-y-6"
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-950/60 border border-blue-800/40 text-cyan-400 text-xs font-mono uppercase tracking-wider">
+            <User size={14} />
+            About Me
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="flex flex-col gap-5"
-          >
-            <SpotlightCard className="rounded-[1.75rem] border border-white/[0.08] bg-[#0b1321]/80 p-6 sm:p-8">
-              <p className="text-sm leading-8 text-slate-300 sm:text-base">
-                I&apos;m a Computer Science and Engineering student at <span className="font-medium text-white">Ajay Kumar Garg Engineering College</span>.
-                I enjoy building the parts of software that make products dependable: APIs,
-                data flows, authentication, integrations, and thoughtful interfaces.
-              </p>
-              <p className="mt-4 text-sm leading-8 text-slate-400 sm:text-base">
-                My recent work spans backend development, Flutter applications, AI-assisted
-                workflows, and open-source contributions. I learn best by shipping, debugging,
-                reading code, and working through problems with other developers.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {focusAreas.map((area) => (
-                  <span key={area} className="rounded-lg border border-cyan-300/10 bg-cyan-300/[0.045] px-3 py-1.5 text-xs font-medium text-cyan-100/80">{area}</span>
-                ))}
-              </div>
-              <a href="https://github.com/tech00exploere" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200">
-                Explore my GitHub <ArrowUpRight size={16} />
-              </a>
-            </SpotlightCard>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-cyan-400 leading-tight">
+            Engineered for Innovation & Impact
+          </h2>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {proofPoints.map(({ value, label, icon: Icon }) => (
-                <SpotlightCard key={label} className="rounded-2xl border border-white/[0.08] bg-[#0b1321]/75 p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{value}</span>
-                    <Icon size={17} className="shrink-0 text-cyan-300" />
-                  </div>
-                  <p className="mt-2 text-xs leading-5 text-slate-500">{label}</p>
-                </SpotlightCard>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+            Hi, I’m <span className="font-semibold text-white">Priyanshu</span> — a
+            driven <span className="text-cyan-400 font-semibold">Software Development Engineer</span> pursuing Computer Science & Engineering (Data Science) at Ajay Kumar Garg Engineering College (AKGEC).
+          </p>
+
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            I specialize in building production-ready web platforms, distributed backend systems, and AI-powered data pipelines using modern technologies like Python, React, Next.js, Node.js, and MongoDB.
+          </p>
+
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            Active in competitive programming (LeetCode 1600+, 400+ DSA problems solved) and an open-source contributor to major software projects like Supabase Auth, Socket.IO, and Idurar ERP.
+          </p>
+
+          {/* Core Feature Badges */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-2 sm:pt-4">
+            {highlights.map((item, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/70 border border-blue-900/40 text-xs font-semibold text-slate-200 backdrop-blur-md"
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>//reviised
       </div>
     </section>
   );
