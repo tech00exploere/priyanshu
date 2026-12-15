@@ -30,7 +30,7 @@ export default function Projects({ projects: projectItems = [] }) {
 
             return (
               <motion.article key={project.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.5, delay: index * 0.07 }} className="h-full">
-                <SpotlightCard className="project-card flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#0b1321]/85 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/25 hover:shadow-[0_24px_65px_rgba(0,0,0,0.25)]">
+                <SpotlightCard className="project-card group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#0b1321]/85 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/25 hover:shadow-[0_24px_65px_rgba(0,0,0,0.25)]">
                   <div className={\`project-visual relative min-h-[210px] overflow-hidden border-b border-white/[0.07] bg-gradient-to-br \${visual.accent}\`}>
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.035)_1px,transparent_1px)] bg-[size:26px_26px]" />
                     <div className="relative z-10 flex items-center justify-between px-5 pt-5">
