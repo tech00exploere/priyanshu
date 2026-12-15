@@ -1,12 +1,12 @@
 "use client";
 
-import { BrainCircuit, Code2, Database, Smartphone } from "lucide-react";
+import { BrainCircuit, Braces, Code2, Smartphone } from "lucide-react";
 
 const orbitItems = [
-  { Icon: Code2, label: "CODE", className: "orbit-chip orbit-chip-one" },
-  { Icon: BrainCircuit, label: "AI", className: "orbit-chip orbit-chip-two" },
-  { Icon: Database, label: "DATA", className: "orbit-chip orbit-chip-three" },
-  { Icon: Smartphone, label: "BUILD", className: "orbit-chip orbit-chip-four" },
+  { Icon: Code2, label: "GO", className: "orbit-chip orbit-chip-one" },
+  { Icon: Braces, label: "REACT", className: "orbit-chip orbit-chip-two" },
+  { Icon: Smartphone, label: "FLUTTER", className: "orbit-chip orbit-chip-three" },
+  { Icon: BrainCircuit, label: "PYTHON", className: "orbit-chip orbit-chip-four" },
 ];
 
 export default function Hero3DVisual() {
